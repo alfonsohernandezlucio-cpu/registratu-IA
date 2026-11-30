@@ -7,6 +7,8 @@ import { MyRegistration } from './pages/MyRegistration';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { AdminAudit } from './pages/AdminAudit';
 import { Icon } from './components/Icon';
+import { STATIC_DEMO } from './env';
+import { ConfirmButton } from './components/ConfirmButton';
 
 function Shell({ children }: { children: React.ReactNode }) {
   const { me, logout } = useAuth();
@@ -48,7 +50,24 @@ function Shell({ children }: { children: React.ReactNode }) {
       </header>
       {me?.authMode === 'demo' && (
         <div className="demo-banner" role="note">
-          <Icon name="info" /> Entorno de demostración: acceso sin verificación de identidad y datos ficticios. En producción se utiliza Microsoft Entra ID.
+          <Icon name="info" />{' '}
+          {STATIC_DEMO
+            ? 'Demostración en línea con datos ficticios: todo se ejecuta y guarda solo en su navegador. En producción se utiliza Microsoft Entra ID y un servidor seguro.'
+            : 'Entorno de demostración: acceso sin verificación de identidad y datos ficticios. En producción se utiliza Microsoft Entra ID.'}
+          {STATIC_DEMO && (
+            <span className="demo-reset">
+              <ConfirmButton
+                className="btn btn-ghost btn-sm"
+                confirmLabel="Sí, borrar mis cambios"
+                onConfirm={async () => {
+                  await (await import('./api/demoBackend')).resetDemo();
+                  window.location.reload();
+                }}
+              >
+                Reiniciar demo
+              </ConfirmButton>
+            </span>
+          )}
         </div>
       )}
       {user && (

@@ -15,6 +15,7 @@ import {
 import { api, ApiError, fetchBlob } from '../api/client';
 import { useAuth } from '../auth';
 import { Icon } from '../components/Icon';
+import { ConfirmButton } from '../components/ConfirmButton';
 import { PdfViewer } from '../components/PdfViewer';
 import { SignatureBox, type SignatureHandle } from '../components/SignatureBox';
 import { ToolEditor, emptyTool } from '../components/ToolEditor';
@@ -240,14 +241,15 @@ export function RegistrationWizard() {
                     <button className="btn btn-ghost btn-sm" onClick={() => setEditing(i)} disabled={editing !== null} aria-label={`Editar ${t.toolName}`}>
                       <Icon name="edit" /> Editar
                     </button>
-                    <button
+                    <ConfirmButton
                       className="btn btn-ghost btn-sm btn-danger"
                       disabled={editing !== null}
-                      aria-label={`Eliminar ${t.toolName}`}
-                      onClick={() => window.confirm(`¿Eliminar ${t.toolName} de su registro?`) && setTools((ts) => ts.filter((_, j) => j !== i))}
+                      ariaLabel={`Eliminar ${t.toolName}`}
+                      confirmLabel="Sí, eliminar"
+                      onConfirm={() => setTools((ts) => ts.filter((_, j) => j !== i))}
                     >
                       <Icon name="trash" /> Eliminar
-                    </button>
+                    </ConfirmButton>
                   </div>
                 </li>
               ),

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { EmployeeDTO } from '@sumimsa/shared';
-import { api, ApiError, fetchBlob } from '../api/client';
+import { api, ApiError, downloadFile, fetchBlob } from '../api/client';
 import { Icon } from '../components/Icon';
 import { PdfViewer } from '../components/PdfViewer';
 import { InfoBadge, PageHeader, StatusBadge, fmtDate } from '../components/ui';
@@ -93,9 +93,9 @@ export function MyRegistration() {
                 <button className="btn btn-primary" onClick={() => setViewer(true)}>
                   <Icon name="doc" /> Ver documento firmado
                 </button>
-                <a className="btn btn-secondary" href="/api/declaration/pdf?download=1" download>
+                <button className="btn btn-secondary" onClick={() => void downloadFile('/api/declaration/pdf?download=1', `${d.folio}.pdf`)}>
                   <Icon name="download" /> Descargar PDF
-                </a>
+                </button>
               </div>
             </>
           ) : (

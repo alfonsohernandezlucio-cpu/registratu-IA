@@ -4,6 +4,13 @@ import { institutionalEmail } from '@sumimsa/shared';
 import { api, ApiError } from '../api/client';
 import { useAuth } from '../auth';
 import { Icon } from '../components/Icon';
+import { STATIC_DEMO } from '../env';
+
+const QUICK = [
+  { email: 'admin.demo@sumimsa.com.mx', label: 'Administrador', hint: 'Panel, indicadores y auditoría' },
+  { email: 'laura.ficticia@sumimsa.com.mx', label: 'Colaboradora con declaración firmada', hint: 'Ver y descargar el PDF firmado' },
+  { email: 'nuevo.colaborador@sumimsa.com.mx', label: 'Colaborador nuevo', hint: 'Registrar herramientas y firmar' },
+];
 
 export function LoginPage() {
   const { me, setMe } = useAuth();
@@ -13,10 +20,10 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const domain = me?.allowedDomain ?? 'sumimsa.com.mx';
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  const submit = async (e: FormEvent | null, override?: string) => {
+    e?.preventDefault();
     // Validación en frontend (la definitiva ocurre en el backend con el mismo esquema).
-    const parsed = institutionalEmail(domain).safeParse(email);
+    const parsed = institutionalEmail(domain).safeParse(override ?? email);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? 'Correo inválido.');
       return;
@@ -79,6 +86,18 @@ export function LoginPage() {
             <p className="field-help center">
               Acceso demostrativo. En producción el inicio de sesión se realiza con Microsoft Entra ID.
             </p>
+            {STATIC_DEMO && (
+              <div className="quick">
+                <p className="field-label">Acceso rápido a cuentas de demostración (ficticias)</p>
+                {QUICK.map((q) => (
+                  <button key={q.email} type="button" className="quick-item" disabled={busy} onClick={() => void submit(null, q.email)}>
+                    <strong>{q.label}</strong>
+                    <span>{q.email}</span>
+                    <small>{q.hint}</small>
+                  </button>
+                ))}
+              </div>
+            )}
           </form>
         )}
       </section>

@@ -43,6 +43,19 @@ export async function fetchBlob(url: string): Promise<Blob> {
   return res.blob();
 }
 
+/** Descarga un archivo obtenido con fetch (funciona igual con servidor real y en la demostración estática). */
+export async function downloadFile(url: string, filename: string): Promise<void> {
+  const blob = await fetchBlob(url);
+  const href = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = href;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 2000);
+}
+
 const qs = (f: AdminFilters) => {
   const p = new URLSearchParams();
   for (const [k, v] of Object.entries(f)) if (v) p.set(k, String(v));

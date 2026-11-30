@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
 import { BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip, type ChartOptions } from 'chart.js';
 import { DECLARATION_STATUSES, type AdminFilters, type EmployeeDTO, type StatsDTO } from '@sumimsa/shared';
-import { api, ApiError, fetchBlob } from '../api/client';
+import { api, ApiError, downloadFile, fetchBlob } from '../api/client';
 import { Icon } from '../components/Icon';
 import { PdfViewer } from '../components/PdfViewer';
 import { InfoBadge, PageHeader, StatusBadge, fmtDate } from '../components/ui';
@@ -124,9 +124,9 @@ export function AdminDashboard() {
         title="Panel administrativo"
         subtitle="Inventario y gobierno del uso de Inteligencia Artificial en SUMIMSA"
         actions={
-          <a className="btn btn-secondary" href={api.admin.exportUrl(filters)}>
+          <button className="btn btn-secondary" onClick={() => void downloadFile(api.admin.exportUrl(filters), 'inventario-uso-ia.csv')}>
             <Icon name="download" /> Exportar CSV
-          </a>
+          </button>
         }
       />
 

@@ -94,8 +94,8 @@ test('flujo completo: registro de múltiples herramientas, revisión, firma y PD
   await page.getByLabel('Frecuencia de utilización *').selectOption('Diaria');
   await page.getByRole('button', { name: 'Guardar herramienta' }).click();
   await expect(page.locator('.tool-item', { hasText: 'ChatGPT' })).toContainText('Diaria');
-  page.once('dialog', (d) => d.accept());
   await page.getByRole('button', { name: 'Eliminar Herramienta Interna X' }).click();
+  await page.getByRole('button', { name: 'Sí, eliminar' }).click();
   await expect(page.locator('.tool-item')).toHaveCount(2);
   await noHorizontalScroll(page);
   await shot(page, '04-herramientas');

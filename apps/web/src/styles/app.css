@@ -284,3 +284,14 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 @media (max-width: 380px) {
   .radio-cards { grid-template-columns: 1fr; }
 }
+
+/* ---------- Demostración estática */
+.demo-reset { margin-left: auto; min-height: 26px; color: var(--warn); }
+.quick { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.quick-item { text-align: left; display: flex; flex-direction: column; gap: 1px; padding: 10px 12px; border: 1px solid var(--border-strong); border-left: 4px solid var(--blue); border-radius: var(--radius); background: var(--surface); font: inherit; cursor: pointer; color: var(--text); }
+.quick-item:hover { background: var(--blue-soft); }
+.quick-item:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.quick-item span { font-size: 0.84rem; color: var(--blue); }
+.quick-item small { color: var(--muted); font-size: 0.78rem; }
+.confirm-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.btn.is-armed { background: var(--risk-soft); color: var(--risk); }

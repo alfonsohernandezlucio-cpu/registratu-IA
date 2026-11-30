@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:demo": "tsc --noEmit && VITE_STATIC_DEMO=true vite build --outDir dist-demo"
   },
   "dependencies": {
     "chart.js": "4.6.2",
