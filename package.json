@@ -1,0 +1,30 @@
+{
+  "name": "sumimsa-registro-uso-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SUMIMSA | Registro y Gobierno del Uso de Inteligencia Artificial",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace apps/server & npm run dev --workspace apps/web",
+    "dev:server": "npm run dev --workspace apps/server",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web && npm run build --workspace apps/server",
+    "start": "npm run start --workspace apps/server",
+    "seed": "npm run seed --workspace apps/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test --trace off",
+    "audit:prod": "npm audit --omit=dev"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
