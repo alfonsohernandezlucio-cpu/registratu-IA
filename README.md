@@ -36,11 +36,11 @@ Más detalle en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 ## Instalación y ejecución local
 
 ```bash
-git clone https://github.com/<organizacion>/sumimsa-registro-uso-ia.git
+git clone https://github.com/alfonsohernandezlucio-cpu/registratu-IA.git
 ```
 
 ```bash
-cd sumimsa-registro-uso-ia && npm ci
+cd registratu-IA && npm ci
 ```
 
 ```bash

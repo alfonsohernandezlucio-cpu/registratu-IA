@@ -1,35 +1,21 @@
 # Publicación y gestión en GitHub
 
-El repositorio debe ser **privado**: `sumimsa-registro-uso-ia`. **No cambie su visibilidad a pública.**
+Repositorio: [`alfonsohernandezlucio-cpu/registratu-IA`](https://github.com/alfonsohernandezlucio-cpu/registratu-IA).
 
-## 1. Crear el repositorio privado y subir el código
+> **Visibilidad actual: pública** (decisión del responsable del proyecto para revisión por la dirección). El código no contiene secretos ni datos reales. Para un despliegue productivo se recomienda volver a hacerlo **privado** (Settings → Danger Zone → Change visibility), ya que expone la arquitectura y los controles de seguridad internos.
 
-Con GitHub CLI (requiere `gh auth login` con su cuenta y permisos en la organización):
-
-```bash
-gh repo create <organizacion>/sumimsa-registro-uso-ia --private --description "SUMIMSA | Registro y Gobierno del Uso de IA" --disable-wiki
-```
-
-Desde la carpeta del proyecto (ya inicializada con git y con commits):
+## 1. Clonar y subir cambios
 
 ```bash
-git remote add origin https://github.com/<organizacion>/sumimsa-registro-uso-ia.git
+git clone https://github.com/alfonsohernandezlucio-cpu/registratu-IA.git
 ```
 
-```bash
-git push -u origin main
-```
-
-```bash
-git push -u origin develop
-```
-
-Sin GitHub CLI: en github.com, **New repository**, nombre `sumimsa-registro-uso-ia`, visibilidad **Private** y **sin** README, .gitignore ni licencia (ya existen). Después ejecute los mismos `git remote add` y `git push`.
+Ramas publicadas: `main` y `develop`. Para nuevos cambios cree una rama `feature/<tema>` desde `develop` y abra un Pull Request.
 
 Compruebe la visibilidad:
 
 ```bash
-gh repo view <organizacion>/sumimsa-registro-uso-ia --json visibility
+gh repo view alfonsohernandezlucio-cpu/registratu-IA --json visibility
 ```
 
 ## 2. Estrategia de ramas
@@ -46,7 +32,7 @@ Flujo: `feature/*` → PR a `develop` → pruebas en el entorno de staging → P
 Configurar protecciones (Settings → Branches → Add rule, o con CLI):
 
 ```bash
-gh api -X PUT repos/<organizacion>/sumimsa-registro-uso-ia/branches/main/protection --input docs/branch-protection.json
+gh api -X PUT repos/alfonsohernandezlucio-cpu/registratu-IA/branches/main/protection --input docs/branch-protection.json
 ```
 
 ## 3. Convención de commits
