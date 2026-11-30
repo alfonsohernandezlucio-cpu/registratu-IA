@@ -8,6 +8,7 @@ import { AdminDashboard } from './pages/AdminDashboard';
 import { AdminAudit } from './pages/AdminAudit';
 import { Icon } from './components/Icon';
 import { STATIC_DEMO } from './env';
+import { SUMIMSA_LOGO_DATA_URL } from '@sumimsa/shared/brand';
 import { ConfirmButton } from './components/ConfirmButton';
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -27,7 +28,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <span className="waffle" aria-hidden="true">
             <Icon name="grid" />
           </span>
-          <span className="brand-name">SUMIMSA</span>
+          <img className="brand-logo" src={SUMIMSA_LOGO_DATA_URL} alt="SUMIMSA — Un Solo Proveedor" width="152" height="36" />
           <span className="brand-sep" aria-hidden="true" />
           <span className="brand-app">Registro y Gobierno del Uso de IA</span>
         </div>
@@ -88,7 +89,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         </nav>
       )}
       <main className="content">{children}</main>
-      <footer className="footer">SUMIMSA · Uso interno · Gobierno del uso de Inteligencia Artificial</footer>
+      <footer className="footer">SUMIMSA · Un Solo Proveedor · Gobierno del uso de Inteligencia Artificial · Uso interno</footer>
     </div>
   );
 }

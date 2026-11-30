@@ -9,8 +9,9 @@ import { InfoBadge, PageHeader, StatusBadge, fmtDate } from '../components/ui';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip);
 
-const BAR = '#0f6cbd';
-const BAR_HOVER = '#0b2a4a';
+// Colores de la marca SUMIMSA (azul de acción derivado del azul cielo del logotipo, y azul marino).
+const BAR = '#0a6fae';
+const BAR_HOVER = '#011971';
 const TEXT_MUTED = '#5c6370';
 const GRID = '#eceef2';
 

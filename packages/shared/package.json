@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./pdf": "./src/pdf.ts",
-    "./demo-data": "./src/demoData.ts"
+    "./demo-data": "./src/demoData.ts",
+    "./brand": "./src/brandLogo.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

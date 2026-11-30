@@ -136,7 +136,7 @@ function syntheticSignature(seed: number): string {
   c.width = 520;
   c.height = 160;
   const g = c.getContext('2d')!;
-  g.strokeStyle = '#0b2a4a';
+  g.strokeStyle = '#011971';
   g.lineWidth = 2.6;
   g.lineCap = 'round';
   g.beginPath();

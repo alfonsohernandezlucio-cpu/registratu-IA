@@ -1,6 +1,14 @@
 import { PDFDocument, StandardFonts, rgb, degrees, type PDFFont, type PDFPage, type PDFImage } from 'pdf-lib';
 import { DECLARATION_PARAGRAPHS, DECLARATION_TITLE, DECLARATION_VERSION, DEMO_SIGNATURE_NOTICE } from './catalog';
 import type { EmployeeDTO } from './types';
+import { SUMIMSA_LOGO_PNG_BASE64, SUMIMSA_LOGO_SIZE } from './brandLogo';
+
+function logoBytes(): Uint8Array {
+  const bin = atob(SUMIMSA_LOGO_PNG_BASE64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
 
 /**
  * Generación de la Declaración de Uso Responsable de IA en PDF (lado servidor).
@@ -8,8 +16,9 @@ import type { EmployeeDTO } from './types';
  * nunca se acepta un PDF proveniente del cliente.
  */
 
-const NAVY = rgb(0x0b / 255, 0x2a / 255, 0x4a / 255);
-const BLUE = rgb(0x00 / 255, 0x78 / 255, 0xd4 / 255);
+// Colores corporativos tomados del logotipo de SUMIMSA.
+const NAVY = rgb(0x01 / 255, 0x19 / 255, 0x71 / 255);
+const BLUE = rgb(0x13 / 255, 0x9b / 255, 0xd6 / 255);
 const GRAY = rgb(0.38, 0.38, 0.4);
 const LIGHT = rgb(0.94, 0.95, 0.97);
 const TEXT = rgb(0.12, 0.12, 0.14);
@@ -81,6 +90,7 @@ class Writer {
     readonly font: PDFFont,
     readonly bold: PDFFont,
     private readonly signed: boolean,
+    private readonly logo: PDFImage,
   ) {
     this.newPage();
   }
@@ -89,16 +99,17 @@ class Writer {
     this.page = this.doc.addPage([A4.w, A4.h]);
     this.pages.push(this.page);
     // Encabezado corporativo
-    this.page.drawRectangle({ x: 0, y: A4.h - 70, width: A4.w, height: 70, color: NAVY });
-    this.page.drawRectangle({ x: 0, y: A4.h - 74, width: A4.w, height: 4, color: BLUE });
-    this.page.drawText('SUMIMSA', { x: MARGIN, y: A4.h - 42, size: 20, font: this.bold, color: rgb(1, 1, 1) });
-    this.page.drawText('Registro y Gobierno del Uso de Inteligencia Artificial', {
-      x: MARGIN,
-      y: A4.h - 58,
-      size: 9.5,
-      font: this.font,
-      color: rgb(0.85, 0.9, 1),
-    });
+    // Encabezado corporativo: logotipo oficial sobre fondo blanco y doble filete con los colores de la marca.
+    const logoH = 40;
+    const logoW = (SUMIMSA_LOGO_SIZE.width / SUMIMSA_LOGO_SIZE.height) * logoH;
+    this.page.drawImage(this.logo, { x: MARGIN, y: A4.h - 26 - logoH, width: logoW, height: logoH });
+    const t1 = 'Registro y Gobierno del';
+    const t2 = 'Uso de Inteligencia Artificial';
+    for (const [t, dy, f] of [[t1, 40, this.bold], [t2, 53, this.bold]] as const) {
+      this.page.drawText(t, { x: A4.w - MARGIN - f.widthOfTextAtSize(t, 9.5), y: A4.h - dy, size: 9.5, font: f, color: NAVY });
+    }
+    this.page.drawRectangle({ x: 0, y: A4.h - 80, width: A4.w, height: 3, color: BLUE });
+    this.page.drawRectangle({ x: 0, y: A4.h - 82, width: A4.w, height: 2, color: NAVY });
     // Marca de agua del prototipo
     this.page.drawText(this.signed ? 'DEMOSTRATIVO' : 'VISTA PREVIA', {
       x: 120,
@@ -109,7 +120,7 @@ class Writer {
       opacity: 0.25,
       rotate: degrees(35),
     });
-    this.y = A4.h - 105;
+    this.y = A4.h - 110;
   }
 
   ensure(space: number) {
@@ -157,7 +168,8 @@ export async function buildDeclarationPdf(input: DeclarationPdfInput): Promise<U
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const w = new Writer(doc, font, bold, signed);
+  const logo = await doc.embedPng(logoBytes());
+  const w = new Writer(doc, font, bold, signed, logo);
   const e = input.employee;
 
   w.text(DECLARATION_TITLE, { size: 13, bold: true, color: NAVY, gap: 2 });

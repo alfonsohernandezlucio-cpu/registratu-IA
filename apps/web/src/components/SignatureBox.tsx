@@ -17,7 +17,7 @@ export const SignatureBox = forwardRef<SignatureHandle, { disabled?: boolean; on
 
     useEffect(() => {
       const el = canvas.current!;
-      const p = new SignaturePad(el, { penColor: '#0b2a4a', minWidth: 0.9, maxWidth: 2.6, throttle: 8 });
+      const p = new SignaturePad(el, { penColor: '#011971', minWidth: 0.9, maxWidth: 2.6, throttle: 8 });
       pad.current = p;
       const update = () => {
         const e = p.isEmpty();

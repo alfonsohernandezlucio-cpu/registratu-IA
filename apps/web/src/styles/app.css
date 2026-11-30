@@ -1,10 +1,12 @@
 /* SUMIMSA — estilo corporativo inspirado en Microsoft 365 / Fluent. Sin fuentes externas (CSP). */
 :root {
-  --navy: #0b2a4a;
-  --navy-2: #12385f;
-  --blue: #0f6cbd;
-  --blue-hover: #115ea3;
-  --blue-soft: #ebf3fc;
+  /* Paleta corporativa SUMIMSA (tomada del logotipo) */
+  --navy: #011971;        /* azul marino del logotipo */
+  --navy-2: #0c2a8a;
+  --sky: #139bd6;         /* azul cielo del símbolo (acentos y filetes) */
+  --blue: #0a6fae;        /* azul de acción: azul cielo oscurecido para contraste AA con texto blanco */
+  --blue-hover: #011971;
+  --blue-soft: #e8f5fc;
   --bg: #f5f6f8;
   --surface: #ffffff;
   --border: #e1e4e8;
@@ -44,16 +46,16 @@ a { color: var(--blue); }
 
 /* ---------- Estructura */
 .app { min-height: 100vh; display: flex; flex-direction: column; }
-.topbar { height: 48px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 0; position: sticky; top: 0; z-index: 20; }
-.topbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.waffle { width: 48px; height: 48px; display: grid; place-items: center; color: #fff; }
-.brand-name { font-weight: 700; letter-spacing: 0.06em; }
-.brand-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.35); }
-.brand-app { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.92; }
+.topbar { height: 60px; background: var(--surface); color: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 0; position: sticky; top: 0; z-index: 20; border-bottom: 3px solid var(--sky); box-shadow: 0 1px 0 var(--navy), 0 2px 6px rgba(1, 25, 113, 0.08); }
+.topbar-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.waffle { width: 52px; height: 57px; display: grid; place-items: center; color: var(--navy); }
+.brand-logo { height: 36px; width: auto; display: block; flex: none; }
+.brand-sep { width: 1px; height: 28px; background: var(--border-strong); }
+.brand-app { font-size: 0.95rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--navy); }
 .topbar-user { position: relative; }
-.avatar { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #4ea8ff; color: var(--navy); font-weight: 700; cursor: pointer; font-size: 0.8rem; }
-.avatar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.user-menu { position: absolute; right: 0; top: 42px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); padding: 12px; min-width: 240px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
+.avatar:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.user-menu { position: absolute; right: 0; top: 46px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); padding: 12px; min-width: 240px; }
 .user-menu-email { font-weight: 600; word-break: break-all; }
 .user-menu-role { color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; }
 .demo-banner { background: var(--warn-soft); color: var(--warn); font-size: 0.85rem; padding: 6px 16px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid #f1d98a; }
@@ -145,7 +147,8 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 /* ---------- Login / bienvenida */
 .login-wrap { display: grid; place-items: center; padding: 24px 0; }
 .login-card { max-width: 460px; width: 100%; padding: 32px; }
-.login-icon { width: 56px; height: 56px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; margin-bottom: 16px; }
+.login-logo { display: block; width: 240px; max-width: 100%; height: auto; margin: 0 0 20px; }
+.login-card { border-top: 4px solid var(--sky); }
 .login-card h1 { font-size: 1.4rem; }
 .hero { text-align: center; max-width: 680px; margin: 16px auto; padding: 36px 24px; }
 .hero > .icon { color: var(--blue); }
@@ -206,7 +209,7 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 .filters .field { margin: 0; }
 .filters-clear { align-self: end; }
 .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
-.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; gap: 12px; align-items: flex-start; border-top: 3px solid var(--blue); }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; gap: 12px; align-items: flex-start; border-top: 3px solid var(--sky); }
 .kpi-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex: none; }
 .kpi-value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
 .kpi-label { color: var(--muted); font-size: 0.84rem; }
@@ -257,6 +260,8 @@ input[readonly] { background: var(--bg); color: var(--muted); }
   .content { padding: 16px 12px 40px; }
   .card { padding: 16px; }
   .brand-sep, .brand-app { display: none; }
+  .brand-logo { height: 30px; }
+  .waffle { width: 44px; }
   .grid-2, .filters { grid-template-columns: 1fr; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .kpi { padding: 12px; }

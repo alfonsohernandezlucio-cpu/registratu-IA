@@ -5,6 +5,7 @@ import { api, ApiError } from '../api/client';
 import { useAuth } from '../auth';
 import { Icon } from '../components/Icon';
 import { STATIC_DEMO } from '../env';
+import { SUMIMSA_LOGO_DATA_URL } from '@sumimsa/shared/brand';
 
 const QUICK = [
   { email: 'admin.demo@sumimsa.com.mx', label: 'Administrador', hint: 'Panel, indicadores y auditoría' },
@@ -42,9 +43,7 @@ export function LoginPage() {
   return (
     <div className="login-wrap">
       <section className="card login-card">
-        <div className="login-icon">
-          <Icon name="shield" size={30} />
-        </div>
+        <img className="login-logo" src={SUMIMSA_LOGO_DATA_URL} alt="SUMIMSA — Un Solo Proveedor" width="240" height="56" />
         <h1>Registro del uso de Inteligencia Artificial</h1>
         <p className="muted">
           Registre las herramientas de IA que utiliza en su trabajo y firme la declaración de uso responsable. El proceso toma
