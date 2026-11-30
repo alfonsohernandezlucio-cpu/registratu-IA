@@ -1,0 +1,38 @@
+name: Deploy Azure App Service
+
+# Despliegue manual con aprobación del entorno "production" (Settings → Environments → Required reviewers).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC GitHub → Azure (sin secretos de larga duración)
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Empaquetar artefacto de ejecución
+        run: |
+          rm -rf node_modules
+          npm ci --omit=dev --ignore-scripts --workspace apps/server --include-workspace-root=false
+          zip -qr app.zip package.json package-lock.json node_modules packages/shared apps/server/package.json apps/server/dist apps/web/dist
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: app.zip
