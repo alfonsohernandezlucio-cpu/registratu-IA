@@ -1,0 +1,7 @@
+# Configuración de gitleaks: reglas por defecto + excepciones para MARCADORES de ejemplo (no son secretos).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Valores de ejemplo documentados que no son credenciales"
+regexes = ['''reemplazar-por-un-valor-aleatorio-de-al-menos-32-caracteres''']

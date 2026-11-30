@@ -44,4 +44,4 @@ jobs:
         with:
           fetch-depth: 0
       - name: Escaneo de secretos (gitleaks)
-        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.0 detect --source /repo --redact --verbose
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.0 detect --source /repo --config /repo/.gitleaks.toml --redact --verbose

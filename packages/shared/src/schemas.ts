@@ -19,7 +19,7 @@ export function cleanText(value: string): string {
 
 const text = (min: number, max: number, label: string) =>
   z
-    .string({ required_error: `${label} es obligatorio.`, invalid_type_error: `${label} no es válido.` })
+    .string({ error: (iss) => (iss.input === undefined ? `${label} es obligatorio.` : `${label} no es válido.`) })
     .transform(cleanText)
     .pipe(
       z
@@ -47,7 +47,7 @@ export function isInstitutionalEmail(email: string, domain: string = DEFAULT_ALL
 
 export const institutionalEmail = (domain: string = DEFAULT_ALLOWED_DOMAIN) =>
   z
-    .string({ required_error: 'El correo institucional es obligatorio.' })
+    .string({ error: 'El correo institucional es obligatorio.' })
     .trim()
     .toLowerCase()
     .min(1, 'El correo institucional es obligatorio.')
@@ -59,8 +59,8 @@ export const employeeSchema = z.object({
   fullName: text(5, 120, 'El nombre completo').refine((v) => /^[\p{L}][\p{L} .'-]*$/u.test(v), {
     message: 'El nombre completo solo puede contener letras, espacios, puntos, apóstrofos y guiones.',
   }),
-  area: z.enum(AREAS, { errorMap: () => ({ message: 'Seleccione un área válida.' }) }),
-  department: z.enum(DEPARTMENTS, { errorMap: () => ({ message: 'Seleccione un departamento válido.' }) }),
+  area: z.enum(AREAS, { error: 'Seleccione un área válida.' }),
+  department: z.enum(DEPARTMENTS, { error: 'Seleccione un departamento válido.' }),
   position: text(2, 100, 'El puesto'),
 });
 export type EmployeeInput = z.infer<typeof employeeSchema>;
@@ -71,8 +71,8 @@ export const toolSchema = z
     provider: text(2, 80, 'El proveedor'),
     usageDescription: text(10, 1000, 'La descripción del uso laboral'),
     applicationArea: text(2, 120, 'El área de aplicación'),
-    frequency: z.enum(FREQUENCIES, { errorMap: () => ({ message: 'Seleccione una frecuencia válida.' }) }),
-    infoType: z.enum(INFO_TYPES, { errorMap: () => ({ message: 'Seleccione el tipo de información.' }) }),
+    frequency: z.enum(FREQUENCIES, { error: 'Seleccione una frecuencia válida.' }),
+    infoType: z.enum(INFO_TYPES, { error: 'Seleccione el tipo de información.' }),
   })
   .strict();
 export type ToolInput = z.infer<typeof toolSchema>;
@@ -98,7 +98,7 @@ export type RegistrationInput = z.infer<typeof registrationSchema>;
 export const MAX_SIGNATURE_BYTES = 300_000;
 export const signatureSchema = z
   .object({
-    accepted: z.literal(true, { errorMap: () => ({ message: 'Debe aceptar la declaración para firmar.' }) }),
+    accepted: z.literal(true, { error: 'Debe aceptar la declaración para firmar.' }),
     signaturePng: z
       .string()
       .startsWith('data:image/png;base64,', 'La firma debe ser una imagen PNG.')
@@ -125,7 +125,7 @@ export type AdminFilters = z.infer<typeof adminFilterSchema>;
 export function flattenIssues(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of error.issues) {
-    const key = issue.path.join('.') || '_';
+    const key = issue.path.map(String).join('.') || '_';
     if (!out[key]) out[key] = issue.message;
   }
   return out;
