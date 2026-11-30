@@ -3,7 +3,8 @@
  *
  * Emula la API del servidor dentro del navegador para publicar la aplicación en un hosting estático
  * (GitHub Pages) sin backend. Reutiliza los mismos esquemas de validación y el mismo generador de PDF.
- * Los datos son FICTICIOS y se guardan únicamente en el navegador de cada persona (localStorage).
+ * Los datos son FICTICIOS y viven SOLO EN MEMORIA: no se guardan en ningún lado (ni base de datos ni
+ * almacenamiento del navegador). Al recargar la página la demostración vuelve a su estado inicial.
  * NO ofrece seguridad real: no hay autenticación, todo es manipulable por el usuario. Solo para demostración.
  */
 import {
@@ -29,7 +30,6 @@ import { DEMO_ADMIN_EMAIL, DEMO_PEOPLE } from '@sumimsa/shared/demo-data';
 import { buildDeclarationPdf } from '@sumimsa/shared/pdf';
 import { ZodError } from 'zod';
 
-const KEY = 'registratu-ia-demo-v1';
 const DOMAIN = 'sumimsa.com.mx';
 const AUTH_LABEL = 'Demostración estática en navegador (sin verificación de identidad)';
 
@@ -84,13 +84,6 @@ const toB64 = (u: Uint8Array) => {
 };
 const fromB64 = (b: string) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 
-function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state));
-  } catch {
-    /* almacenamiento no disponible: la demo sigue funcionando en memoria */
-  }
-}
 
 class HttpErr extends Error {
   constructor(
@@ -342,24 +335,12 @@ async function seed(): Promise<State> {
 }
 
 export async function resetDemo(): Promise<void> {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    /* sin almacenamiento */
-  }
   await seed();
-  save();
 }
 
 export async function installDemoBackend(): Promise<void> {
-  try {
-    const raw = localStorage.getItem(KEY);
-    const parsed = raw ? (JSON.parse(raw) as State) : null;
-    state = parsed?.v === 1 ? parsed : await seed();
-  } catch {
-    state = await seed();
-  }
-  save();
+  // Sin persistencia: cada carga de la página parte de los mismos datos ficticios.
+  state = await seed();
 
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -375,9 +356,7 @@ export async function installDemoBackend(): Promise<void> {
       return json(400, { error: 'Solicitud con formato inválido.' });
     }
     try {
-      const res = await handle(method, path, url.searchParams, body);
-      save();
-      return res;
+      return await handle(method, path, url.searchParams, body);
     } catch (err) {
       if (err instanceof ZodError) return json(400, { error: 'Revise los datos capturados.', fields: flattenIssues(err) });
       if (err instanceof HttpErr) return json(err.status, { error: err.message, ...(err.fields ? { fields: err.fields } : {}) });

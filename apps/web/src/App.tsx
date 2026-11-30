@@ -52,17 +52,14 @@ function Shell({ children }: { children: React.ReactNode }) {
         <div className="demo-banner" role="note">
           <Icon name="info" />{' '}
           {STATIC_DEMO
-            ? 'Demostración en línea con datos ficticios: todo se ejecuta y guarda solo en su navegador. En producción se utiliza Microsoft Entra ID y un servidor seguro.'
+            ? 'Sitio de demostración con datos ficticios: no se guarda ninguna información y al recargar la página todo vuelve al inicio.'
             : 'Entorno de demostración: acceso sin verificación de identidad y datos ficticios. En producción se utiliza Microsoft Entra ID.'}
           {STATIC_DEMO && (
             <span className="demo-reset">
               <ConfirmButton
                 className="btn btn-ghost btn-sm"
-                confirmLabel="Sí, borrar mis cambios"
-                onConfirm={async () => {
-                  await (await import('./api/demoBackend')).resetDemo();
-                  window.location.reload();
-                }}
+                confirmLabel="Sí, reiniciar"
+                onConfirm={() => window.location.reload()}
               >
                 Reiniciar demo
               </ConfirmButton>
